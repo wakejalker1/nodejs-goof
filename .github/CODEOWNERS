@@ -1,1 +1,6 @@
-* @snyk/devrel
+# Acme Payments — demo ownership for Sentinel.
+# These users are illustrative for the live demo; GitHub will
+# resolve @wakejalker1 and ignore unknown team slugs.
+*                    @wakejalker1
+/routes/             @wakejalker1
+/app.js              @wakejalker1
