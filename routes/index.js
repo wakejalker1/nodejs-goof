@@ -309,12 +309,14 @@ exports.import = function (req, res, next) {
 };
 
 exports.about_new = function (req, res, next) {
-  console.log(JSON.stringify(req.query));
+  var deviceContext = utils.normalizeDeviceQuery(req.query.device);
+
   return res.render("about_new.dust",
     {
       title: 'Patch TODO List',
       subhead: 'Vulnerabilities at their best',
-      device: req.query.device
+      device: deviceContext.device,
+      bodyStyle: deviceContext.bodyStyle
     });
 };
 

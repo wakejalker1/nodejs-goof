@@ -24,5 +24,24 @@ module.exports = {
     res.setHeader( 'Content-Type', 'text/plain' );
     res.setHeader( 'Content-Length', body.length );
     res.end( body );
+  },
+
+  normalizeDeviceQuery: function (deviceParam) {
+    var allowed = { Desktop: true, Mobile: true };
+    var device = 'Mobile';
+    var isDesktop = false;
+
+    if (!Array.isArray(deviceParam) && typeof deviceParam === 'string' && allowed[deviceParam]) {
+      device = deviceParam;
+      isDesktop = deviceParam === 'Desktop';
+    }
+
+    return {
+      device: device,
+      isDesktop: isDesktop,
+      bodyStyle: isDesktop
+        ? 'font-size: medium; text-align: center;'
+        : 'font-size: x-large; text-align: center;'
+    };
   }
 };
