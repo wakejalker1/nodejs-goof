@@ -12,7 +12,7 @@
     "start": "NODE_OPTIONS=--openssl-legacy-provider node app.js",
     "build": "browserify -r jquery > public/js/bundle.js",
     "cleanup": "mongo express-todo --eval 'db.todos.remove({});'",
-    "test": "snyk test"
+    "test": "tap test/*.js && snyk test"
   },
   "dependencies": {
     "adm-zip": "0.4.7",
@@ -42,7 +42,7 @@
     "mysql": "^2.18.1",
     "npmconf": "0.0.24",
     "optional": "^0.1.3",
-    "st": "0.2.4",
+    "st": "0.2.5",
     "stream-buffers": "^3.0.1",
     "tap": "^11.1.3",
     "typeorm": "^0.2.24",
