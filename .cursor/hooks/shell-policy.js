@@ -1,4 +1,13 @@
 #!/usr/bin/env node
+/**
+ * beforeShellExecution — fail-closed deny list for Cursor cloud/local agents.
+ *
+ * Cursor posts a JSON payload on stdin (command / cmd). We print
+ * { permission: "allow" | "deny" } on stdout. Exit 0 either way: deny is
+ * the JSON, not the exit code. hooks.json sets failClosed so a crash denies.
+ *
+ * This lives in the patient repo, not Sentinel. Same file is on php-goof.
+ */
 
 const DENY = [
   /\brm\s+(-[a-zA-Z]*f[a-zA-Z]*\s+)?--no-preserve-root\b/i,
